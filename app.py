@@ -76,19 +76,41 @@ CLOUD_INFO = {
 # MEMUATKAN MODEL
 # ==========================================
 
+
 @st.cache_resource
 def load_cloud_model():
+
     if not os.path.exists(MODEL_PATH):
-        if DRIVE_FILE_ID == "https://drive.google.com/file/d/1_IX5jTAWcV3Dst5s4efhMgeaODj7IrC5/view?usp=sharing":
+
+        try:
+            st.info("Sedang memuat turun model AI CLOUDNOVA...")
+
+            result = gdown.download(
+                id=DRIVE_FILE_ID,
+                output=MODEL_PATH,
+                quiet=False,
+                fuzzy=True
+            )
+
+            if result is None or not os.path.exists(MODEL_PATH):
+                raise Exception("Fail model gagal dimuat turun.")
+
+            if os.path.getsize(MODEL_PATH) < 1000000:
+                raise Exception("Fail model terlalu kecil atau tidak lengkap.")
+
+        except Exception as e:
+            st.error("GAGAL MEMUAT TURUN MODEL AI.")
+            st.code(str(e))
             return None
 
-        url = f"https://drive.google.com/uc?id={DRIVE_FILE_ID}"
-        gdown.download(url, MODEL_PATH, quiet=False)
+    try:
+        model = tf.keras.models.load_model(MODEL_PATH)
+        return model
 
-    if os.path.exists(MODEL_PATH):
-        return tf.keras.models.load_model(MODEL_PATH)
-
-    return None
+    except Exception as e:
+        st.error("GAGAL MEMBUKA MODEL AI.")
+        st.code(str(e))
+        return None
 
 # ==========================================
 # ANGGARAN LITUPAN AWAN
