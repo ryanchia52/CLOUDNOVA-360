@@ -79,7 +79,7 @@ CLOUD_INFO = {
 @st.cache_resource
 def load_cloud_model():
     if not os.path.exists(MODEL_PATH):
-        if DRIVE_FILE_ID == "MASUKKAN_ID_GOOGLE_DRIVE_DI_SINI":
+        if DRIVE_FILE_ID == "https://drive.google.com/file/d/1_IX5jTAWcV3Dst5s4efhMgeaODj7IrC5/view?usp=sharing":
             return None
 
         url = f"https://drive.google.com/uc?id={DRIVE_FILE_ID}"
