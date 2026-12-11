@@ -171,59 +171,44 @@ CLOUD_INFO = {
 @st.cache_resource
 def load_cloud_model():
 
-    # Muat turun model jika belum tersedia
+
+@st.cache_resource
+def load_cloud_model():
+
     if not os.path.exists(MODEL_PATH):
 
         try:
-            with st.spinner(
-                "Memuat turun model AI CLOUDNOVA. Sila tunggu..."
-            ):
+            st.info("Sedang memuat turun model AI CLOUDNOVA...")
 
-                result = gdown.download(
-                    id=DRIVE_FILE_ID,
-                    output=MODEL_PATH,
-                    quiet=False,
-                    fuzzy=True
-                )
-
-            if result is None or not os.path.exists(MODEL_PATH):
-                raise Exception(
-                    "Google Drive tidak memberikan fail model."
-                )
-
-            file_size = os.path.getsize(MODEL_PATH)
-
-            if file_size < 1000000:
-                raise Exception(
-                    "Saiz fail terlalu kecil. "
-                    "Fail mungkin bukan model AI yang sebenar."
-                )
-
-        except Exception as error:
-
-            if os.path.exists(MODEL_PATH):
-                os.remove(MODEL_PATH)
-
-            raise RuntimeError(
-                "Gagal memuat turun model daripada Google Drive. "
-                "Semak perkongsian fail, kuota muat turun dan ID model. "
-                f"Maklumat: {error}"
+            result = gdown.download(
+                id="1_IX5jTAWcV3Dst5s4efhMgeaODj7IrC5",
+                output=MODEL_PATH,
+                quiet=False,
+                fuzzy=True
             )
 
-    # Buka model
+            if result is None or not os.path.exists(MODEL_PATH):
+                raise Exception("Fail model gagal dimuat turun.")
+
+            if os.path.getsize(MODEL_PATH) < 1000000:
+                raise Exception("Fail model tidak lengkap.")
+
+        except Exception as e:
+            st.error("GAGAL MEMUAT TURUN MODEL AI.")
+            st.code(str(e))
+            return None
+
     try:
         model = tf.keras.models.load_model(
             MODEL_PATH,
             compile=False
         )
-
         return model
 
-    except Exception as error:
-
-        raise RuntimeError(
-            f"Model berjaya diperoleh tetapi gagal dibuka: {error}"
-        )
+    except Exception as e:
+        st.error("GAGAL MEMBUKA MODEL AI.")
+        st.code(str(e))
+        return None
 
 # ==================================================
 # ANGGARAN LITUPAN AWAN
