@@ -1115,6 +1115,12 @@ elif menu == MENU_ENCYCLOPEDIA:
     if encyclopedia_menu == "01 | Pengenalan Awan":
 
         st.subheader("☁️ Definisi Awan")
+        INTRO_CLOUD = {
+    "Definisi Awan": """
+Awan ialah himpunan titisan air halus atau hablur ais yang terapung di atmosfera.
+Awan terbentuk apabila wap air mengalami proses pemeluwapan dan berkumpul di udara.
+"""
+}
         st.write(INTRO_CLOUD["Definisi Awan"])
 
         st.divider()
