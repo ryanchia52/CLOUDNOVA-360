@@ -1,3 +1,4 @@
+
 import streamlit as st
 import tensorflow as tf
 import numpy as np
@@ -22,8 +23,6 @@ st.set_page_config(
 
 # ==================================================
 # REKA BENTUK (SERASI LIGHT MODE & DARK MODE)
-# Warna teks diwarisi daripada tema Streamlit.
-# Kad menggunakan latar lut sinar supaya sesuai kedua-dua mod.
 # ==================================================
 
 st.markdown("""
@@ -303,7 +302,6 @@ footer {
 
 MODEL_PATH = "CLOUDNOVA_360_V2.keras"
 
-# ID fail sahaja (tanpa "/view?usp=drive_link")
 DRIVE_FILE_ID = "1_IX5jTAWcV3Dst5s4efhMgeaODj7IrC5"
 
 CLASS_NAMES = [
@@ -351,7 +349,6 @@ CLOUD_INFO = {
         "Awan rendah berbentuk lapisan yang seragam."
 }
 
-# Ikon dan kumpulan aras untuk paparan sahaja
 CLOUD_META = {
     "Altocumulus":   {"emoji": "⛅", "level": "Aras pertengahan"},
     "Altostratus":   {"emoji": "🌥️", "level": "Aras pertengahan"},
@@ -376,14 +373,10 @@ LEVEL_COLORS = {
 # ==================================================
 # MEMUAT TURUN DAN MEMBUKA MODEL
 # ==================================================
-# Fungsi ini sengaja melemparkan ralat (bukan memulangkan None)
-# supaya kegagalan TIDAK disimpan dalam cache dan boleh dicuba semula.
-# Tiada elemen UI (st.info / st.error) di dalam fungsi cache.
 
 @st.cache_resource(show_spinner="Sedang memuat turun / membuka model AI CLOUDNOVA...")
 def load_cloud_model():
 
-    # 1) Cari fail model dalam folder yang sama dengan app.py (repo GitHub)
     base_dir = os.path.dirname(os.path.abspath(__file__))
     local_path = os.path.join(base_dir, MODEL_PATH)
 
@@ -392,7 +385,6 @@ def load_cloud_model():
     if os.path.exists(local_path) and os.path.getsize(local_path) > 1_000_000:
         model_file = local_path
 
-    # 2) Jika tiada, cuba muat turun daripada Google Drive
     if model_file is None:
 
         download_path = os.path.join("/tmp", MODEL_PATH)
@@ -403,15 +395,21 @@ def load_cloud_model():
         else:
             attempts = [
                 lambda: gdown.download(
-                    id=DRIVE_FILE_ID, output=download_path, quiet=True
+                    id=DRIVE_FILE_ID,
+                    output=download_path,
+                    quiet=True
                 ),
                 lambda: gdown.download(
                     f"https://drive.google.com/uc?id={DRIVE_FILE_ID}",
-                    download_path, quiet=True, use_cookies=False
+                    download_path,
+                    quiet=True,
+                    use_cookies=False
                 ),
                 lambda: gdown.download(
                     f"https://drive.google.com/file/d/{DRIVE_FILE_ID}/view",
-                    download_path, quiet=True, fuzzy=True
+                    download_path,
+                    quiet=True,
+                    fuzzy=True
                 ),
             ]
 
@@ -420,14 +418,17 @@ def load_cloud_model():
             for attempt in attempts:
                 try:
                     attempt()
+
                     if (
                         os.path.exists(download_path)
                         and os.path.getsize(download_path) > 1_000_000
                     ):
                         model_file = download_path
                         break
+
                     if os.path.exists(download_path):
                         os.remove(download_path)
+
                 except Exception as e:
                     last_error = e
 
@@ -438,8 +439,7 @@ def load_cloud_model():
                     f"{MODEL_PATH} dalam repo GitHub, di folder yang sama "
                     "dengan app.py, kemudian push dan reboot app.\n\n"
                     "ATAU: di Google Drive, tetapkan perkongsian fail kepada "
-                    "'Anyone with the link' dan cuba lagi (kuota muat turun "
-                    "Drive mungkin sudah habis).\n\n"
+                    "'Anyone with the link' dan cuba lagi.\n\n"
                     f"Butiran: {last_error}"
                 )
 
@@ -536,15 +536,23 @@ def analyse_cloud(image, model):
     }
 
 
-# Serasi dengan versi Streamlit lama (use_container_width)
-# dan baharu (width="stretch").
+# ==================================================
+# SERASI DENGAN VERSI STREAMLIT
+# ==================================================
+
 def _stretch_args():
+
     try:
-        major, minor = [int(x) for x in st.__version__.split(".")[:2]]
+        major, minor = [
+            int(x) for x in st.__version__.split(".")[:2]
+        ]
+
         if (major, minor) >= (1, 50):
             return {"width": "stretch"}
+
     except Exception:
         pass
+
     return {"use_container_width": True}
 
 
@@ -552,9 +560,7 @@ STRETCH = _stretch_args()
 
 
 # ==================================================
-# KOMPONEN PAPARAN (HTML)
-# Nota: HTML ditulis tanpa baris kosong dan tanpa
-# lekukan supaya tidak ditafsir sebagai blok kod.
+# KOMPONEN PAPARAN
 # ==================================================
 
 def show_html(html):
@@ -562,6 +568,7 @@ def show_html(html):
 
 
 def page_header(icon, title, subtitle):
+
     show_html(
         '<div class="cn-pagehead">'
         f'<div class="cn-pagehead-icon">{icon}</div>'
@@ -573,6 +580,7 @@ def page_header(icon, title, subtitle):
 
 
 def stat_card(label, value):
+
     return (
         '<div class="cn-stat">'
         f'<div class="cn-stat-value">{value}</div>'
@@ -582,6 +590,7 @@ def stat_card(label, value):
 
 
 def info_card(icon, title, text):
+
     return (
         '<div class="cn-card">'
         f'<div class="cn-card-title">{icon} {title}</div>'
@@ -591,7 +600,9 @@ def info_card(icon, title, text):
 
 
 def meter(label, value, color):
+
     width = max(0.0, min(100.0, float(value)))
+
     return (
         '<div class="cn-meter">'
         '<div class="cn-meter-head">'
@@ -647,9 +658,11 @@ def render_result(result):
     if cover < 20:
         cover_color = "linear-gradient(90deg,#1f9d6b,#4cc79a)"
         status_color = "#1f9d6b"
+
     elif cover < 50:
         cover_color = "linear-gradient(90deg,#f0a030,#f5c060)"
         status_color = "#e08a10"
+
     else:
         cover_color = "linear-gradient(90deg,#5b6b80,#8795a8)"
         status_color = "#5b6b80"
@@ -667,8 +680,16 @@ def render_result(result):
 
     show_html(
         '<div class="cn-card">'
-        + meter("🎯 Keyakinan AI", confidence, "linear-gradient(90deg,#1e78c8,#4fb3e8)")
-        + meter("🌤️ Anggaran litupan awan", cover, cover_color)
+        + meter(
+            "🎯 Keyakinan AI",
+            confidence,
+            "linear-gradient(90deg,#1e78c8,#4fb3e8)"
+        )
+        + meter(
+            "🌤️ Anggaran litupan awan",
+            cover,
+            cover_color
+        )
         + '</div>'
     )
 
@@ -688,7 +709,9 @@ def render_result(result):
 
     st.markdown("##### 🏅 Lima Ramalan AI Tertinggi")
 
-    show_html(top5_html(result["Semua Ramalan"]))
+    show_html(
+        top5_html(result["Semua Ramalan"])
+    )
 
     st.caption(
         "Anggaran litupan menggunakan kaedah pemprosesan imej HSV. "
@@ -733,6 +756,7 @@ with st.sidebar:
         "Model: MobileNetV2 · 10 kategori awan · Input 160 × 160"
     )
 
+
 if "history" not in st.session_state:
     st.session_state.history = []
 
@@ -757,10 +781,22 @@ if menu == MENU_HOME:
 
     col1, col2, col3, col4 = st.columns(4)
 
-    col1.markdown(stat_card("Kategori awan", "10"), unsafe_allow_html=True)
-    col2.markdown(stat_card("Saiz input AI", "160×160"), unsafe_allow_html=True)
-    col3.markdown(stat_card("Model AI", "MobileNetV2"), unsafe_allow_html=True)
-    col4.markdown(stat_card("Imej latihan", "971"), unsafe_allow_html=True)
+    col1.markdown(
+        stat_card("Kategori awan", "10"),
+        unsafe_allow_html=True
+    )
+    col2.markdown(
+        stat_card("Saiz input AI", "160×160"),
+        unsafe_allow_html=True
+    )
+    col3.markdown(
+        stat_card("Model AI", "MobileNetV2"),
+        unsafe_allow_html=True
+    )
+    col4.markdown(
+        stat_card("Imej latihan", "971"),
+        unsafe_allow_html=True
+    )
 
     st.markdown("### Fungsi Sistem")
 
@@ -768,7 +804,8 @@ if menu == MENU_HOME:
 
     f1.markdown(
         info_card(
-            "🔍", "Analisis Jenis Awan",
+            "🔍",
+            "Analisis Jenis Awan",
             "Model AI mengelaskan imej kepada salah satu daripada "
             "10 jenis awan beserta skor keyakinan."
         ),
@@ -777,7 +814,8 @@ if menu == MENU_HOME:
 
     f2.markdown(
         info_card(
-            "🌤️", "Anggaran Litupan",
+            "🌤️",
+            "Anggaran Litupan",
             "Peratus litupan awan dianggar menggunakan pemprosesan "
             "imej HSV."
         ),
@@ -786,7 +824,8 @@ if menu == MENU_HOME:
 
     f3.markdown(
         info_card(
-            "🕘", "Sejarah dan CSV",
+            "🕘",
+            "Sejarah dan CSV",
             "Setiap analisis direkodkan mengikut sesi dan boleh "
             "dimuat turun dalam format CSV."
         ),
@@ -798,15 +837,29 @@ if menu == MENU_HOME:
     s1, s2, s3 = st.columns(3)
 
     s1.markdown(
-        info_card("1️⃣", "Pilih menu", "Buka menu Analisis Awan di sebelah kiri."),
+        info_card(
+            "1️⃣",
+            "Pilih menu",
+            "Buka menu Analisis Awan di sebelah kiri."
+        ),
         unsafe_allow_html=True
     )
+
     s2.markdown(
-        info_card("2️⃣", "Muat naik gambar", "Gunakan gambar langit berformat JPG atau PNG."),
+        info_card(
+            "2️⃣",
+            "Muat naik gambar",
+            "Gunakan gambar langit berformat JPG atau PNG."
+        ),
         unsafe_allow_html=True
     )
+
     s3.markdown(
-        info_card("3️⃣", "Mula analisis", "Tekan butang dan tunggu keputusan dipaparkan."),
+        info_card(
+            "3️⃣",
+            "Mula analisis",
+            "Tekan butang dan tunggu keputusan dipaparkan."
+        ),
         unsafe_allow_html=True
     )
 
@@ -899,13 +952,14 @@ elif menu == MENU_ANALYSE:
 
         else:
 
-            # Muat model (ralat tidak dicache, boleh cuba semula)
             try:
                 model = load_cloud_model()
 
             except Exception as error:
 
-                st.error("GAGAL MEMUAT TURUN ATAU MEMBUKA MODEL AI.")
+                st.error(
+                    "GAGAL MEMUAT TURUN ATAU MEMBUKA MODEL AI."
+                )
                 st.code(str(error))
                 st.stop()
 
@@ -923,7 +977,6 @@ elif menu == MENU_ANALYSE:
 
                 render_result(result)
 
-                # Simpan sejarah
                 record = {
                     "Tarikh dan Masa": datetime.now().strftime(
                         "%d/%m/%Y %H:%M:%S"
@@ -969,9 +1022,20 @@ elif menu == MENU_HISTORY:
 
         c1, c2, c3 = st.columns(3)
 
-        c1.markdown(stat_card("Jumlah analisis", str(len(df))), unsafe_allow_html=True)
-        c2.markdown(stat_card("Jenis paling kerap", most_common), unsafe_allow_html=True)
-        c3.markdown(stat_card("Purata litupan", f"{average_cover:.1f}%"), unsafe_allow_html=True)
+        c1.markdown(
+            stat_card("Jumlah analisis", str(len(df))),
+            unsafe_allow_html=True
+        )
+
+        c2.markdown(
+            stat_card("Jenis paling kerap", most_common),
+            unsafe_allow_html=True
+        )
+
+        c3.markdown(
+            stat_card("Purata litupan", f"{average_cover:.1f}%"),
+            unsafe_allow_html=True
+        )
 
         st.dataframe(
             df,
@@ -985,6 +1049,7 @@ elif menu == MENU_HISTORY:
         b1, b2 = st.columns(2)
 
         with b1:
+
             st.download_button(
                 "⬇️ MUAT TURUN LAPORAN CSV",
                 data=csv,
@@ -994,6 +1059,7 @@ elif menu == MENU_HISTORY:
             )
 
         with b2:
+
             if st.button(
                 "🗑️ PADAM SEJARAH SESI INI",
                 **STRETCH
@@ -1076,9 +1142,20 @@ elif menu == MENU_ABOUT:
 
     a1, a2, a3 = st.columns(3)
 
-    a1.markdown(stat_card("Model", "MobileNetV2"), unsafe_allow_html=True)
-    a2.markdown(stat_card("Imej latihan", "971"), unsafe_allow_html=True)
-    a3.markdown(stat_card("Ketepatan ujian", "60.51%"), unsafe_allow_html=True)
+    a1.markdown(
+        stat_card("Model", "MobileNetV2"),
+        unsafe_allow_html=True
+    )
+
+    a2.markdown(
+        stat_card("Imej latihan", "971"),
+        unsafe_allow_html=True
+    )
+
+    a3.markdown(
+        stat_card("Ketepatan ujian", "60.51%"),
+        unsafe_allow_html=True
+    )
 
     show_html(
         info_card(
