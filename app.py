@@ -1019,8 +1019,7 @@ elif menu == MENU_HISTORY:
 # ENSIKLOPEDIA AWAN INTERAKTIF V2
 # ==================================================
 
-elif menu == "Ensiklopedia Awan":
-
+elif menu == MENU_ENCYCLOPEDIA:
     st.header("☁️ Ensiklopedia Awan CLOUDNOVA 360°")
 
     st.write("""
@@ -1432,8 +1431,11 @@ elif menu == "Ensiklopedia Awan":
             if gallery_filter == "Awan aras sederhana" and info["Aras"] != "Sederhana":
                 continue
 
-            if gallery_filter == "Awan aras rendah" and info["Aras"] != "Rendah":
-                continue
+            if (
+    gallery_filter == "Awan aras sederhana"
+    and "Sederhana" not in info["Aras"]
+):
+    continue
 
             if (
                 gallery_filter == "Awan perkembangan menegak"
