@@ -164,13 +164,10 @@ CLOUD_INFO = {
         "Awan rendah berbentuk lapisan yang seragam."
 }
 
+
 # ==================================================
 # MEMUAT TURUN DAN MEMBUKA MODEL
 # ==================================================
-
-@st.cache_resource
-def load_cloud_model():
-
 
 @st.cache_resource
 def load_cloud_model():
@@ -181,17 +178,17 @@ def load_cloud_model():
             st.info("Sedang memuat turun model AI CLOUDNOVA...")
 
             result = gdown.download(
-    id="1_IX5jTAWcV3Dst5s4efhMgeaODj7IrC5",
-    output=MODEL_PATH,
-    quiet=False,
-    fuzzy=True
-)
+                id=DRIVE_FILE_ID,
+                output=MODEL_PATH,
+                quiet=False,
+                fuzzy=True
             )
 
             if result is None or not os.path.exists(MODEL_PATH):
                 raise Exception("Fail model gagal dimuat turun.")
 
             if os.path.getsize(MODEL_PATH) < 1000000:
+                os.remove(MODEL_PATH)
                 raise Exception("Fail model tidak lengkap.")
 
         except Exception as e:
@@ -204,6 +201,7 @@ def load_cloud_model():
             MODEL_PATH,
             compile=False
         )
+
         return model
 
     except Exception as e:
