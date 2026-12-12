@@ -131,31 +131,68 @@ CLOUD_INFO = {
 @st.cache_resource(show_spinner="Sedang memuat turun / membuka model AI CLOUDNOVA...")
 def load_cloud_model():
 
-    if not os.path.exists(MODEL_PATH):
+    # 1) Cari fail model dalam folder yang sama dengan app.py (repo GitHub)
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    local_path = os.path.join(base_dir, MODEL_PATH)
 
-        url = f"https://drive.google.com/uc?id={DRIVE_FILE_ID}"
+    model_file = None
 
-        result = gdown.download(
-            url,
-            MODEL_PATH,
-            quiet=True
-        )
+    if os.path.exists(local_path) and os.path.getsize(local_path) > 1_000_000:
+        model_file = local_path
 
-        if result is None or not os.path.exists(MODEL_PATH):
-            raise RuntimeError(
-                "Fail model gagal dimuat turun. Pastikan perkongsian "
-                "Google Drive ditetapkan kepada 'Anyone with the link'."
-            )
+    # 2) Jika tiada, cuba muat turun daripada Google Drive
+    if model_file is None:
 
-        if os.path.getsize(MODEL_PATH) < 1_000_000:
-            os.remove(MODEL_PATH)
-            raise RuntimeError(
-                "Fail model tidak lengkap (mungkin halaman ralat Google Drive "
-                "dimuat turun). Cuba semula sebentar lagi."
-            )
+        download_path = os.path.join("/tmp", MODEL_PATH)
+
+        if os.path.exists(download_path) and os.path.getsize(download_path) > 1_000_000:
+            model_file = download_path
+
+        else:
+            attempts = [
+                lambda: gdown.download(
+                    id=DRIVE_FILE_ID, output=download_path, quiet=True
+                ),
+                lambda: gdown.download(
+                    f"https://drive.google.com/uc?id={DRIVE_FILE_ID}",
+                    download_path, quiet=True, use_cookies=False
+                ),
+                lambda: gdown.download(
+                    f"https://drive.google.com/file/d/{DRIVE_FILE_ID}/view",
+                    download_path, quiet=True, fuzzy=True
+                ),
+            ]
+
+            last_error = None
+
+            for attempt in attempts:
+                try:
+                    attempt()
+                    if (
+                        os.path.exists(download_path)
+                        and os.path.getsize(download_path) > 1_000_000
+                    ):
+                        model_file = download_path
+                        break
+                    if os.path.exists(download_path):
+                        os.remove(download_path)
+                except Exception as e:
+                    last_error = e
+
+            if model_file is None:
+                raise RuntimeError(
+                    "Model gagal dimuat turun daripada Google Drive.\n\n"
+                    "PENYELESAIAN PALING MUDAH: letakkan fail "
+                    f"{MODEL_PATH} dalam repo GitHub, di folder yang sama "
+                    "dengan app.py, kemudian push dan reboot app.\n\n"
+                    "ATAU: di Google Drive, tetapkan perkongsian fail kepada "
+                    "'Anyone with the link' dan cuba lagi (kuota muat turun "
+                    "Drive mungkin sudah habis).\n\n"
+                    f"Butiran: {last_error}"
+                )
 
     return tf.keras.models.load_model(
-        MODEL_PATH,
+        model_file,
         compile=False
     )
 
