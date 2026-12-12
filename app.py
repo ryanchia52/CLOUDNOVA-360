@@ -356,7 +356,7 @@ CLOUD_META = {
     "Cirrostratus":  {"emoji": "🌫️", "level": "Aras tinggi"},
     "Cirrus":        {"emoji": "🪽", "level": "Aras tinggi"},
     "Cumulonimbus":  {"emoji": "⛈️", "level": "Pembangunan menegak"},
-    "Cumulus":       {"emoji": "☁️", "level": "Aras rendah"},
+    "Cumulus":       {"emoji": "☁️", "level": "Pembangunan menegak"},
     "Nimbostratus":  {"emoji": "🌧️", "level": "Aras rendah"},
     "Stratocumulus": {"emoji": "🌥️", "level": "Aras rendah"},
     "Stratus":       {"emoji": "🌫️", "level": "Aras rendah"},
@@ -1080,53 +1080,328 @@ elif menu == MENU_HISTORY:
         )
 
 
+
 # ==================================================
-# ENSIKLOPEDIA AWAN
+# ENSIKLOPEDIA AWAN - VERSI LENGKAP
 # ==================================================
 
 elif menu == MENU_ENCYCLOPEDIA:
 
     page_header(
         "📚",
-        "Ensiklopedia 10 Jenis Awan",
-        "Kenali ciri-ciri setiap jenis awan"
+        "Ensiklopedia Awan CLOUDNOVA 360°",
+        "Pusat rujukan pembelajaran jenis dan ciri-ciri awan"
     )
 
-    levels = [
-        "Semua",
-        "Aras tinggi",
-        "Aras pertengahan",
-        "Aras rendah",
-        "Pembangunan menegak"
-    ]
-
-    selected_level = st.selectbox(
-        "Tapis mengikut aras",
-        levels
+    encyclopedia_menu = st.radio(
+        "PILIH KANDUNGAN ENSIKLOPEDIA",
+        [
+            "01 | Pengenalan Awan",
+            "02 | 10 Jenis Awan",
+            "03 | Maklumat Terperinci",
+            "04 | Pengelasan Awan",
+            "05 | Jadual Perbandingan"
+        ],
+        horizontal=True,
+        key="encyclopedia_menu"
     )
 
-    shown = [
-        name for name in CLOUD_INFO
-        if selected_level == "Semua"
-        or CLOUD_META[name]["level"] == selected_level
-    ]
+    st.divider()
 
-    columns = st.columns(2)
+    # --------------------------------------------------
+    # 01 PENGENALAN AWAN
+    # --------------------------------------------------
 
-    for position, name in enumerate(shown):
+    if encyclopedia_menu == "01 | Pengenalan Awan":
 
-        meta = CLOUD_META[name]
-        color = LEVEL_COLORS[meta["level"]]
+        st.subheader("☁️ Definisi Awan")
+        st.write(INTRO_CLOUD["Definisi Awan"])
 
-        columns[position % 2].markdown(
-            '<div class="cn-card">'
-            f'<div class="cn-card-title" style="font-size:1.2rem">{meta["emoji"]} {name}</div>'
-            f'<span class="cn-pill" style="background:{color}">{meta["level"]}</span>'
-            f'<div class="cn-card-text" style="margin-top:8px">{CLOUD_INFO[name]}</div>'
-            '</div>',
+        st.divider()
+
+        st.subheader("🌧️ Proses Pembentukan Awan")
+
+        for title, description in INTRO_CLOUD["Proses Pembentukan Awan"]:
+            with st.expander(title, expanded=True):
+                st.write(description)
+
+        st.divider()
+
+        st.subheader("🌍 Kepentingan Awan dalam Sistem Iklim")
+
+        for i, item in enumerate(INTRO_CLOUD["Kepentingan Awan"], 1):
+            st.markdown(f"**{i}.** {item}")
+
+        st.divider()
+
+        st.subheader("🌡️ Faktor yang Mempengaruhi Pembentukan Awan")
+
+        factor_columns = st.columns(2)
+
+        for i, (title, description) in enumerate(
+            INTRO_CLOUD["Faktor Pembentukan Awan"]
+        ):
+            with factor_columns[i % 2]:
+                st.markdown(
+                    info_card("🔹", title, description),
+                    unsafe_allow_html=True
+                )
+
+    # --------------------------------------------------
+    # 02 GALERI 10 JENIS AWAN
+    # --------------------------------------------------
+
+    elif encyclopedia_menu == "02 | 10 Jenis Awan":
+
+        st.subheader("Galeri 10 Jenis Awan")
+
+        st.write(
+            "Pilih jenis awan untuk melihat maklumat asas "
+            "dan ciri pengelasannya."
+        )
+
+        selected_cloud = st.selectbox(
+            "Pilih jenis awan",
+            list(CLOUD_DETAILS.keys()),
+            key="gallery_cloud"
+        )
+
+        detail = CLOUD_DETAILS[selected_cloud]
+        meta = CLOUD_META[selected_cloud]
+
+        st.divider()
+
+        st.markdown(
+            f"## {meta['emoji']} {selected_cloud} ({detail['Kod']})"
+        )
+
+        st.markdown(
+            f'<span class="cn-pill" '
+            f'style="background:{LEVEL_COLORS[meta["level"]]}">'
+            f'{meta["level"]}</span>',
             unsafe_allow_html=True
         )
 
+        st.markdown(
+            info_card(
+                "📖",
+                "Penerangan",
+                detail["Definisi"]
+            ),
+            unsafe_allow_html=True
+        )
+
+        c1, c2 = st.columns(2)
+
+        with c1:
+            st.markdown(
+                info_card(
+                    "🔎",
+                    "Ciri-ciri fizikal",
+                    detail["Ciri fizikal"]
+                ),
+                unsafe_allow_html=True
+            )
+
+        with c2:
+            st.markdown(
+                info_card(
+                    "🎨",
+                    "Warna dan bentuk",
+                    detail["Warna dan bentuk"]
+                ),
+                unsafe_allow_html=True
+            )
+
+        st.markdown("### Maklumat ringkas")
+
+        st.write(f"**Ketinggian:** {detail['Ketinggian']}")
+        st.write(f"**Proses pembentukan:** {detail['Pembentukan']}")
+        st.write(f"**Keadaan cuaca:** {detail['Keadaan cuaca']}")
+        st.write(f"**Potensi hujan:** {detail['Potensi hujan']}")
+
+        st.info(f"💡 Fakta menarik: {detail['Fakta menarik']}")
+
+        st.caption(
+            "Galeri gambar boleh diaktifkan dengan menambah foto "
+            "setiap jenis awan dalam folder cloud_images."
+        )
+
+    # --------------------------------------------------
+    # 03 MAKLUMAT TERPERINCI
+    # --------------------------------------------------
+
+    elif encyclopedia_menu == "03 | Maklumat Terperinci":
+
+        st.subheader("Maklumat Terperinci Setiap Jenis Awan")
+
+        selected_cloud = st.selectbox(
+            "Pilih jenis awan untuk diterokai",
+            list(CLOUD_DETAILS.keys()),
+            key="detailed_cloud"
+        )
+
+        detail = CLOUD_DETAILS[selected_cloud]
+        meta = CLOUD_META[selected_cloud]
+
+        st.markdown(
+            f"## {meta['emoji']} {selected_cloud} ({detail['Kod']})"
+        )
+
+        st.markdown(
+            f'<span class="cn-pill" '
+            f'style="background:{LEVEL_COLORS[meta["level"]]}">'
+            f'{meta["level"]}</span>',
+            unsafe_allow_html=True
+        )
+
+        detailed_fields = [
+            ("01", "Nama awan", f"{selected_cloud} ({detail['Kod']})"),
+            ("02", "Definisi dan penerangan", detail["Definisi"]),
+            ("03", "Ciri-ciri fizikal", detail["Ciri fizikal"]),
+            ("04", "Warna dan bentuk", detail["Warna dan bentuk"]),
+            ("05", "Ketinggian pembentukan", detail["Ketinggian"]),
+            ("06", "Kumpulan atau aras awan", detail["Aras"]),
+            ("07", "Proses pembentukan", detail["Pembentukan"]),
+            ("08", "Keadaan cuaca", detail["Keadaan cuaca"]),
+            ("09", "Potensi menghasilkan hujan", detail["Potensi hujan"]),
+            ("10", "Kesan terhadap atmosfera", detail["Kesan atmosfera"]),
+            ("11", "Fakta menarik", detail["Fakta menarik"])
+        ]
+
+        for number, title, description in detailed_fields:
+
+            with st.expander(
+                f"{number} | {title}",
+                expanded=(number == "01" or number == "02")
+            ):
+                st.write(description)
+
+    # --------------------------------------------------
+    # 04 PENGELASAN AWAN
+    # --------------------------------------------------
+
+    elif encyclopedia_menu == "04 | Pengelasan Awan":
+
+        st.subheader("Pengelasan Awan Berdasarkan Ketinggian")
+
+        selected_group = st.selectbox(
+            "Pilih kumpulan awan",
+            list(CLOUD_GROUPS.keys()),
+            key="cloud_group"
+        )
+
+        group = CLOUD_GROUPS[selected_group]
+
+        st.markdown(f"## ☁️ {selected_group}")
+        st.caption(group["Nama Inggeris"])
+
+        st.markdown(
+            info_card(
+                "📖",
+                "Definisi",
+                group["Definisi"]
+            ),
+            unsafe_allow_html=True
+        )
+
+        st.write(f"**Ketinggian:** {group['Ketinggian']}")
+        st.write(f"**Ciri-ciri:** {group['Ciri']}")
+        st.write(f"**Kandungan:** {group['Kandungan']}")
+        st.write(f"**Keadaan cuaca:** {group['Cuaca']}")
+
+        st.divider()
+
+        st.markdown("### Jenis awan dalam kumpulan ini")
+
+        for cloud in group["Jenis"]:
+
+            meta = CLOUD_META[cloud]
+            detail = CLOUD_DETAILS[cloud]
+
+            st.markdown(
+                info_card(
+                    meta["emoji"],
+                    f"{cloud} ({detail['Kod']})",
+                    detail["Definisi"]
+                ),
+                unsafe_allow_html=True
+            )
+
+    # --------------------------------------------------
+    # 05 JADUAL PERBANDINGAN
+    # --------------------------------------------------
+
+    elif encyclopedia_menu == "05 | Jadual Perbandingan":
+
+        st.subheader("Perbandingan 10 Jenis Awan")
+
+        comparison_df = pd.DataFrame(
+            CLOUD_COMPARISON,
+            columns=[
+                "Jenis Awan",
+                "Kod",
+                "Aras Awan",
+                "Potensi Hujan"
+            ]
+        )
+
+        st.dataframe(
+            comparison_df,
+            hide_index=True,
+            **STRETCH
+        )
+
+        st.divider()
+
+        st.subheader("Ringkasan Pengelasan")
+
+        c1, c2 = st.columns(2)
+
+        with c1:
+            st.markdown(
+                info_card(
+                    "🌤️",
+                    "Awan aras tinggi",
+                    "Cirrus, Cirrostratus dan Cirrocumulus."
+                ),
+                unsafe_allow_html=True
+            )
+
+            st.markdown(
+                info_card(
+                    "🌥️",
+                    "Awan aras pertengahan",
+                    "Altocumulus dan Altostratus."
+                ),
+                unsafe_allow_html=True
+            )
+
+        with c2:
+            st.markdown(
+                info_card(
+                    "🌫️",
+                    "Awan aras rendah",
+                    "Nimbostratus, Stratocumulus dan Stratus."
+                ),
+                unsafe_allow_html=True
+            )
+
+            st.markdown(
+                info_card(
+                    "⛈️",
+                    "Perkembangan menegak",
+                    "Cumulus dan Cumulonimbus."
+                ),
+                unsafe_allow_html=True
+            )
+
+        st.warning(
+            "Nota: Ketinggian awan merupakan anggaran dan boleh "
+            "berubah mengikut latitud serta keadaan atmosfera. "
+            "Pengelasan aras merujuk terutamanya kepada ketinggian "
+            "asas awan, bukan semestinya bahagian atasnya."
+        )
 
 # ==================================================
 # TENTANG SISTEM
