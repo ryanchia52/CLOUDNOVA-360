@@ -1130,6 +1130,35 @@ Awan terbentuk apabila wap air mengalami proses pemeluwapan dan berkumpul di uda
         for title, description in INTRO_CLOUD["Proses Pembentukan Awan"]:
             with st.expander(title, expanded=True):
                 st.write(description)
+                INTRO_CLOUD = {
+    "Definisi Awan": """
+Awan ialah himpunan titisan air halus atau hablur ais yang terapung di atmosfera.
+Awan terbentuk apabila wap air mengalami proses pemeluwapan dan berkumpul di udara.
+""",
+
+    "Proses Pembentukan Awan": [
+        (
+            "1. Penyejatan",
+            "Haba matahari menyebabkan air dari laut, sungai dan tasik bertukar menjadi wap air."
+        ),
+        (
+            "2. Udara naik",
+            "Udara panas yang mengandungi wap air naik ke atmosfera."
+        ),
+        (
+            "3. Penyejukan",
+            "Apabila udara naik, suhu udara menurun dan wap air mula menyejuk."
+        ),
+        (
+            "4. Pemeluwapan",
+            "Wap air memeluwap pada zarah kecil di atmosfera lalu membentuk titisan air atau hablur ais."
+        ),
+        (
+            "5. Pembentukan awan",
+            "Titisan air dan hablur ais berkumpul sehingga membentuk awan."
+        )
+    ]
+}
 
         st.divider()
 
