@@ -117,7 +117,7 @@ footer {
 
 MODEL_PATH = "CLOUDNOVA_360_V2.keras"
 
-DRIVE_FILE_ID = "1_IX5jTAWcV3Dst5s4efhMgeaODj7IrC5"
+DRIVE_FILE_ID = "https://drive.google.com/file/d/1_IX5jTAWcV3Dst5s4efhMgeaODj7IrC5/view?usp=drive_link"
 
 CLASS_NAMES = [
     "Altocumulus",
