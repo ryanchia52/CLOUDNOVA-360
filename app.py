@@ -1014,53 +1014,733 @@ elif menu == MENU_HISTORY:
         )
 
 
+
 # ==================================================
-# ENSIKLOPEDIA AWAN
+# ENSIKLOPEDIA AWAN INTERAKTIF V2
 # ==================================================
 
-elif menu == MENU_ENCYCLOPEDIA:
+elif menu == "Ensiklopedia Awan":
 
-    page_header(
-        "📚",
-        "Ensiklopedia 10 Jenis Awan",
-        "Kenali ciri-ciri setiap jenis awan"
-    )
+    st.header("☁️ Ensiklopedia Awan CLOUDNOVA 360°")
 
-    levels = [
-        "Semua",
-        "Aras tinggi",
-        "Aras pertengahan",
-        "Aras rendah",
-        "Pembangunan menegak"
-    ]
+    st.write("""
+    Terokai dunia awan melalui maklumat saintifik,
+    gambar, pengelasan, galeri dan pembelajaran interaktif.
+    """)
 
-    selected_level = st.selectbox(
-        "Tapis mengikut aras",
-        levels
-    )
+    # ----------------------------------------------
+    # DATA 10 JENIS AWAN
+    # ----------------------------------------------
 
-    shown = [
-        name for name in CLOUD_INFO
-        if selected_level == "Semua"
-        or CLOUD_META[name]["level"] == selected_level
-    ]
+    CLOUD_DATA = {
 
-    columns = st.columns(2)
+        "Cirrus": {
+            "Kod": "Ci",
+            "Aras": "Tinggi",
+            "Ketinggian": "Sekitar 6–18 km di kawasan tropika",
+            "Definisi": "Awan nipis, halus dan berserabut yang terbentuk pada aras tinggi.",
+            "Ciri": "Kelihatan seperti helaian rambut, bulu atau jalur halus.",
+            "Warna": "Putih dan kadangkala sedikit kekuningan ketika matahari terbit atau terbenam.",
+            "Pembentukan": "Terbentuk daripada hablur ais pada atmosfera yang sangat sejuk.",
+            "Cuaca": "Lazimnya muncul ketika cuaca baik tetapi boleh menandakan perubahan cuaca.",
+            "Hujan": "Tidak menghasilkan hujan yang sampai ke permukaan bumi.",
+            "Atmosfera": "Menunjukkan kewujudan kelembapan dan pergerakan udara pada aras tinggi.",
+            "Fakta": "Cirrus terdiri terutamanya daripada hablur ais."
+        },
 
-    for position, name in enumerate(shown):
+        "Cirrostratus": {
+            "Kod": "Cs",
+            "Aras": "Tinggi",
+            "Ketinggian": "Sekitar 6–18 km di kawasan tropika",
+            "Definisi": "Awan nipis dan lut sinar yang membentuk lapisan luas di langit.",
+            "Ciri": "Menutupi sebahagian besar langit seperti selaput nipis.",
+            "Warna": "Putih susu dan lut sinar.",
+            "Pembentukan": "Terbentuk daripada hablur ais yang tersebar pada aras tinggi.",
+            "Cuaca": "Boleh dikaitkan dengan perubahan cuaca dan kedatangan sistem hujan.",
+            "Hujan": "Tidak menghasilkan hujan yang sampai ke permukaan bumi.",
+            "Atmosfera": "Boleh menghasilkan fenomena halo di sekeliling matahari atau bulan.",
+            "Fakta": "Fenomena halo berlaku apabila cahaya dibiaskan oleh hablur ais."
+        },
 
-        meta = CLOUD_META[name]
-        color = LEVEL_COLORS[meta["level"]]
+        "Cirrocumulus": {
+            "Kod": "Cc",
+            "Aras": "Tinggi",
+            "Ketinggian": "Sekitar 6–18 km di kawasan tropika",
+            "Definisi": "Awan aras tinggi yang terdiri daripada gumpalan kecil atau corak beralun.",
+            "Ciri": "Kelihatan seperti sisik ikan atau butiran kecil yang tersusun.",
+            "Warna": "Putih tanpa bayang kelabu yang ketara.",
+            "Pembentukan": "Terbentuk daripada hablur ais atau campuran titisan air lampau sejuk dan hablur ais.",
+            "Cuaca": "Boleh muncul dalam keadaan atmosfera yang berubah-ubah.",
+            "Hujan": "Kebiasaannya tidak menghasilkan hujan di permukaan bumi.",
+            "Atmosfera": "Menunjukkan corak gelombang dan pergerakan udara pada aras tinggi.",
+            "Fakta": "Cirrocumulus sering dikenali melalui corak kecil seperti sisik ikan."
+        },
 
-        columns[position % 2].markdown(
-            '<div class="cn-card">'
-            f'<div class="cn-card-title" style="font-size:1.2rem">{meta["emoji"]} {name}</div>'
-            f'<span class="cn-pill" style="background:{color}">{meta["level"]}</span>'
-            f'<div class="cn-card-text" style="margin-top:8px">{CLOUD_INFO[name]}</div>'
-            '</div>',
-            unsafe_allow_html=True
+        "Altocumulus": {
+            "Kod": "Ac",
+            "Aras": "Sederhana",
+            "Ketinggian": "Sekitar 2–8 km di kawasan tropika",
+            "Definisi": "Awan bergumpal yang terbentuk pada aras pertengahan atmosfera.",
+            "Ciri": "Mempunyai gumpalan berbentuk bulat, bertompok atau berlapis.",
+            "Warna": "Putih hingga kelabu.",
+            "Pembentukan": "Terbentuk daripada titisan air dan kadangkala hablur ais.",
+            "Cuaca": "Boleh muncul ketika cuaca baik atau ketika atmosfera tidak stabil.",
+            "Hujan": "Biasanya tidak menghasilkan hujan di permukaan bumi.",
+            "Atmosfera": "Sesetengah bentuk Altocumulus menunjukkan ketidakstabilan atmosfera.",
+            "Fakta": "Altocumulus castellanus boleh menjadi petunjuk kepada perkembangan ribut petir."
+        },
+
+        "Altostratus": {
+            "Kod": "As",
+            "Aras": "Sederhana",
+            "Ketinggian": "Sekitar 2–8 km di kawasan tropika; boleh menjangkau lebih tinggi.",
+            "Definisi": "Awan berlapis yang meliputi kawasan langit yang luas.",
+            "Ciri": "Mempunyai lapisan yang agak seragam dan matahari kelihatan samar-samar.",
+            "Warna": "Kelabu atau kebiruan.",
+            "Pembentukan": "Terbentuk apabila udara lembap naik secara meluas dan mengalami penyejukan.",
+            "Cuaca": "Sering dikaitkan dengan sistem cuaca yang membawa hujan berterusan.",
+            "Hujan": "Boleh menghasilkan kerpasan, khususnya apabila semakin tebal.",
+            "Atmosfera": "Menunjukkan kewujudan lapisan udara lembap yang luas.",
+            "Fakta": "Matahari biasanya kelihatan seperti cakera kabur di sebalik awan ini."
+        },
+
+        "Nimbostratus": {
+            "Kod": "Ns",
+            "Aras": "Sederhana dan merentasi aras lain",
+            "Ketinggian": "Biasanya aras sederhana; boleh meluas ke aras rendah dan tinggi.",
+            "Definisi": "Awan tebal dan gelap yang meliputi kawasan langit yang luas.",
+            "Ciri": "Berbentuk lapisan tebal dan biasanya menutupi matahari.",
+            "Warna": "Kelabu gelap hingga kelabu kebiruan.",
+            "Pembentukan": "Terbentuk apabila udara lembap naik dan mengalami pemeluwapan secara meluas.",
+            "Cuaca": "Berkait dengan hujan atau salji yang berterusan.",
+            "Hujan": "Berpotensi menghasilkan hujan berterusan dalam tempoh yang lama.",
+            "Atmosfera": "Menunjukkan kewujudan sistem kerpasan yang meluas.",
+            "Fakta": "Nimbostratus merupakan salah satu awan utama yang menghasilkan hujan berterusan."
+        },
+
+        "Stratocumulus": {
+            "Kod": "Sc",
+            "Aras": "Rendah",
+            "Ketinggian": "Biasanya dari permukaan hingga sekitar 2 km.",
+            "Definisi": "Awan rendah yang terdiri daripada gumpalan besar dan lapisan yang luas.",
+            "Ciri": "Gumpalan awan kelihatan bersambung atau tersusun dalam kelompok.",
+            "Warna": "Putih hingga kelabu.",
+            "Pembentukan": "Terbentuk melalui percampuran udara dan proses pemeluwapan pada aras rendah.",
+            "Cuaca": "Lazimnya berkait dengan cuaca mendung tetapi tidak semestinya hujan.",
+            "Hujan": "Boleh menghasilkan renyai atau gerimis.",
+            "Atmosfera": "Mempengaruhi jumlah cahaya matahari yang sampai ke permukaan bumi.",
+            "Fakta": "Stratocumulus merupakan antara jenis awan rendah yang kerap diperhatikan."
+        },
+
+        "Stratus": {
+            "Kod": "St",
+            "Aras": "Rendah",
+            "Ketinggian": "Dari permukaan bumi hingga sekitar 2 km.",
+            "Definisi": "Awan rendah yang membentuk lapisan seragam seperti kabus yang terangkat.",
+            "Ciri": "Kelihatan rata, menyeluruh dan tidak mempunyai gumpalan yang jelas.",
+            "Warna": "Kelabu atau putih kusam.",
+            "Pembentukan": "Terbentuk apabila udara lembap berhampiran permukaan bumi mengalami penyejukan.",
+            "Cuaca": "Berkait dengan cuaca mendung dan keadaan berkabus.",
+            "Hujan": "Boleh menghasilkan gerimis ringan.",
+            "Atmosfera": "Mengurangkan jarak penglihatan dan jumlah cahaya matahari.",
+            "Fakta": "Stratus yang menyentuh permukaan bumi dikenali sebagai kabus."
+        },
+
+        "Cumulus": {
+            "Kod": "Cu",
+            "Aras": "Perkembangan menegak",
+            "Ketinggian": "Asas biasanya di bawah 2 km; puncak boleh mencapai aras lebih tinggi.",
+            "Definisi": "Awan bergumpal yang mempunyai dasar agak rata dan bahagian atas membulat.",
+            "Ciri": "Bentuk seperti kapas dengan sempadan yang jelas.",
+            "Warna": "Putih terang dengan bahagian dasar kelabu.",
+            "Pembentukan": "Terbentuk apabila udara panas dan lembap naik melalui proses perolakan.",
+            "Cuaca": "Cumulus kecil lazimnya dikaitkan dengan cuaca baik.",
+            "Hujan": "Cumulus yang berkembang lebih besar boleh menghasilkan hujan.",
+            "Atmosfera": "Menunjukkan pergerakan udara menegak dan proses perolakan.",
+            "Fakta": "Cumulus humilis sering dikenali sebagai awan cuaca baik."
+        },
+
+        "Cumulonimbus": {
+            "Kod": "Cb",
+            "Aras": "Perkembangan menegak",
+            "Ketinggian": "Asas biasanya di bawah 2 km; puncak boleh mencapai aras tinggi.",
+            "Definisi": "Awan tebal yang berkembang secara menegak dan berkait dengan ribut petir.",
+            "Ciri": "Bentuk menjulang tinggi dan bahagian atas kadangkala menyerupai landasan.",
+            "Warna": "Putih terang pada bahagian atas dan kelabu gelap pada bahagian bawah.",
+            "Pembentukan": "Terbentuk melalui pergerakan udara panas dan lembap yang naik dengan kuat.",
+            "Cuaca": "Berkait dengan ribut petir, hujan lebat dan angin kencang.",
+            "Hujan": "Berpotensi menghasilkan hujan lebat, hujan batu dan kerpasan lain.",
+            "Atmosfera": "Boleh menghasilkan kilat, guruh, arus udara menaik dan menurun yang kuat.",
+            "Fakta": "Bahagian atas Cumulonimbus boleh membentuk struktur seperti landasan yang dikenali sebagai anvil."
+        }
+    }
+
+    # ----------------------------------------------
+    # FUNGSI PAPARAN GAMBAR
+    # ----------------------------------------------
+
+    def show_cloud_image(cloud_name, width=None):
+
+        image_path = os.path.join(
+            "cloud_images",
+            cloud_name + ".jpg"
         )
 
+        if os.path.exists(image_path):
+            st.image(
+                image_path,
+                caption=cloud_name,
+                use_container_width=True
+            )
+        else:
+            st.info(
+                "Gambar belum dimasukkan. "
+                "Simpan gambar sebagai "
+                + cloud_name + ".jpg "
+                "dalam folder cloud_images."
+            )
+
+    # ----------------------------------------------
+    # MENU ENSIKLOPEDIA
+    # ----------------------------------------------
+
+    encyclopedia_menu = st.tabs([
+        "Pengenalan Awan",
+        "10 Jenis Awan",
+        "Pengelasan Ketinggian",
+        "Galeri Awan",
+        "Pembelajaran Interaktif",
+        "Pengetahuan Klimatologi",
+        "Rujukan"
+    ])
+
+    # ==============================================
+    # A. PENGENALAN AWAN
+    # ==============================================
+
+    with encyclopedia_menu[0]:
+
+        st.subheader("A. Pengenalan Awan")
+
+        st.markdown("### 1. Definisi Awan")
+
+        st.write("""
+        Awan merupakan himpunan titisan air yang sangat kecil,
+        hablur ais atau gabungan kedua-duanya yang terapung
+        di atmosfera.
+
+        Awan terbentuk apabila wap air mengalami proses
+        pemeluwapan dan membentuk titisan air atau hablur ais.
+        """)
+
+        st.markdown("### 2. Proses Pembentukan Awan")
+
+        st.write("""
+        Proses pembentukan awan melibatkan beberapa peringkat:
+
+        1. Penyejatan air daripada laut, sungai, tasik dan permukaan bumi.
+        2. Wap air naik ke atmosfera bersama pergerakan udara.
+        3. Udara mengalami penyejukan apabila naik.
+        4. Wap air mengalami pemeluwapan pada zarah kecil di atmosfera.
+        5. Titisan air atau hablur ais berkumpul lalu membentuk awan.
+        """)
+
+        st.markdown("### 3. Kepentingan Awan dalam Sistem Iklim")
+
+        st.write("""
+        - Membantu mengawal keseimbangan tenaga bumi.
+        - Mempengaruhi suhu permukaan bumi.
+        - Terlibat dalam proses pembentukan hujan.
+        - Menyumbang kepada kitaran hidrologi.
+        - Mempengaruhi keadaan cuaca dan iklim.
+        """)
+
+        st.markdown("### 4. Faktor yang Mempengaruhi Pembentukan Awan")
+
+        factors = {
+            "Kelembapan udara":
+                "Jumlah wap air dalam atmosfera mempengaruhi pembentukan awan.",
+
+            "Suhu udara":
+                "Penyejukan udara boleh menyebabkan wap air mengalami pemeluwapan.",
+
+            "Pergerakan udara":
+                "Udara yang naik membantu proses penyejukan dan pembentukan awan.",
+
+            "Tekanan atmosfera":
+                "Perubahan tekanan mempengaruhi pengembangan dan penyejukan udara.",
+
+            "Zarah pemeluwapan":
+                "Zarah kecil seperti habuk dan garam laut boleh menjadi permukaan pemeluwapan."
+        }
+
+        for factor, description in factors.items():
+            with st.expander(factor):
+                st.write(description)
+
+    # ==============================================
+    # B. 10 KATEGORI JENIS AWAN
+    # ==============================================
+
+    with encyclopedia_menu[1]:
+
+        st.subheader("B. 10 Kategori Jenis Awan")
+
+        search_cloud = st.text_input(
+            "🔍 Cari nama jenis awan",
+            placeholder="Contoh: Cirrus"
+        )
+
+        level_filter = st.selectbox(
+            "Tapis berdasarkan pengelasan",
+            [
+                "Semua kategori",
+                "Tinggi",
+                "Sederhana",
+                "Rendah",
+                "Perkembangan menegak"
+            ]
+        )
+
+        for cloud_name, info in CLOUD_DATA.items():
+
+            if search_cloud.lower() not in cloud_name.lower():
+                continue
+
+            if (
+                level_filter != "Semua kategori"
+                and level_filter.lower() not in info["Aras"].lower()
+            ):
+                continue
+
+            with st.expander(
+                f'{cloud_name} ({info["Kod"]})'
+            ):
+
+                show_cloud_image(cloud_name)
+
+                st.markdown("### Maklumat Terperinci")
+
+                st.write("**Nama awan:**", cloud_name)
+                st.write("**Kod antarabangsa:**", info["Kod"])
+                st.write("**Definisi:**", info["Definisi"])
+                st.write("**Ciri-ciri fizikal:**", info["Ciri"])
+                st.write("**Warna dan bentuk:**", info["Warna"])
+                st.write("**Ketinggian:**", info["Ketinggian"])
+                st.write("**Kumpulan aras:**", info["Aras"])
+                st.write("**Proses pembentukan:**", info["Pembentukan"])
+                st.write("**Keadaan cuaca:**", info["Cuaca"])
+                st.write("**Potensi hujan:**", info["Hujan"])
+                st.write("**Kesan atmosfera:**", info["Atmosfera"])
+
+                st.info(
+                    "FAKTA MENARIK: " + info["Fakta"]
+                )
+
+    # ==============================================
+    # D. PENGELASAN BERDASARKAN KETINGGIAN
+    # ==============================================
+
+    with encyclopedia_menu[2]:
+
+        st.subheader("D. Pengelasan Awan Berdasarkan Ketinggian")
+
+        level_groups = {
+            "Awan Aras Tinggi": [
+                "Cirrus",
+                "Cirrostratus",
+                "Cirrocumulus"
+            ],
+
+            "Awan Aras Sederhana": [
+                "Altocumulus",
+                "Altostratus",
+                "Nimbostratus"
+            ],
+
+            "Awan Aras Rendah": [
+                "Stratocumulus",
+                "Stratus"
+            ],
+
+            "Awan Perkembangan Menegak": [
+                "Cumulus",
+                "Cumulonimbus"
+            ]
+        }
+
+        st.info("""
+        Nota: Julat ketinggian awan berubah mengikut latitud.
+        Julat di bawah ialah gambaran umum bagi kawasan tropika.
+        """)
+
+        for group, clouds in level_groups.items():
+
+            with st.expander(group, expanded=True):
+
+                for cloud in clouds:
+
+                    st.write(
+                        f'**{cloud} ({CLOUD_DATA[cloud]["Kod"]})**'
+                    )
+
+                    st.caption(
+                        CLOUD_DATA[cloud]["Ketinggian"]
+                    )
+
+        st.markdown("### Perkara yang Perlu Diketahui")
+
+        st.write("""
+        Awan perkembangan menegak seperti Cumulus dan
+        Cumulonimbus biasanya mempunyai asas pada aras rendah,
+        tetapi bahagian puncaknya boleh mencapai aras sederhana
+        dan tinggi.
+
+        Nimbostratus pula lazimnya berada pada aras sederhana
+        tetapi boleh meluas merentasi beberapa aras atmosfera.
+        """)
+
+    # ==============================================
+    # E. GALERI AWAN
+    # ==============================================
+
+    with encyclopedia_menu[3]:
+
+        st.subheader("E. Galeri Awan")
+
+        st.write("""
+        Galeri ini memaparkan contoh gambar bagi 10 kategori awan.
+        """)
+
+        gallery_filter = st.selectbox(
+            "Pilih kategori galeri",
+            [
+                "Semua gambar",
+                "Awan aras tinggi",
+                "Awan aras sederhana",
+                "Awan aras rendah",
+                "Awan perkembangan menegak"
+            ],
+            key="gallery_filter"
+        )
+
+        for cloud_name, info in CLOUD_DATA.items():
+
+            if gallery_filter == "Awan aras tinggi" and info["Aras"] != "Tinggi":
+                continue
+
+            if gallery_filter == "Awan aras sederhana" and info["Aras"] != "Sederhana":
+                continue
+
+            if gallery_filter == "Awan aras rendah" and info["Aras"] != "Rendah":
+                continue
+
+            if (
+                gallery_filter == "Awan perkembangan menegak"
+                and info["Aras"] != "Perkembangan menegak"
+            ):
+                continue
+
+            with st.container():
+
+                st.markdown(f"### {cloud_name}")
+
+                show_cloud_image(cloud_name)
+
+                st.caption(info["Definisi"])
+
+                st.divider()
+
+        st.markdown("### Perbandingan Keadaan Langit")
+
+        st.write("""
+        **Cuaca cerah:** Lazimnya boleh diperhatikan awan Cumulus
+        kecil dan awan Cirrus.
+
+        **Cuaca mendung:** Awan seperti Stratus, Stratocumulus
+        dan Altostratus boleh meliputi kawasan langit.
+
+        **Cuaca hujan:** Awan Nimbostratus dan Cumulonimbus
+        mempunyai kaitan dengan kejadian hujan.
+        """)
+
+    # ==============================================
+    # F. PEMBELAJARAN INTERAKTIF
+    # ==============================================
+
+    with encyclopedia_menu[4]:
+
+        st.subheader("F. Pembelajaran Interaktif")
+
+        learning_tabs = st.tabs([
+            "Kuiz Awan",
+            "Padanan Awan",
+            "Perbandingan",
+            "Fakta Menarik"
+        ])
+
+        # ------------------------------------------
+        # 1. KUIZ
+        # ------------------------------------------
+
+        with learning_tabs[0]:
+
+            st.markdown("### Kuiz Pengenalan Jenis Awan")
+
+            quiz_questions = {
+                "Awan yang berkait dengan ribut petir ialah?":
+                    ("Cumulonimbus", ["Cirrus", "Stratus", "Cumulonimbus", "Altocumulus"]),
+
+                "Awan nipis dan berserabut pada aras tinggi ialah?":
+                    ("Cirrus", ["Cirrus", "Cumulus", "Nimbostratus", "Stratus"]),
+
+                "Awan yang lazim menghasilkan hujan berterusan ialah?":
+                    ("Nimbostratus", ["Cirrocumulus", "Nimbostratus", "Cirrus", "Cumulus"]),
+
+                "Awan yang berbentuk seperti kapas ialah?":
+                    ("Cumulus", ["Altostratus", "Stratus", "Cumulus", "Cirrostratus"]),
+
+                "Awan yang boleh menghasilkan fenomena halo ialah?":
+                    ("Cirrostratus", ["Cirrostratus", "Cumulonimbus", "Stratocumulus", "Cumulus"])
+            }
+
+            question = st.selectbox(
+                "Pilih soalan kuiz",
+                list(quiz_questions.keys())
+            )
+
+            correct_answer, options = quiz_questions[question]
+
+            answer = st.radio(
+                "Pilih jawapan anda:",
+                options,
+                key="cloud_quiz_answer"
+            )
+
+            if st.button("SEMAK JAWAPAN", key="check_cloud_quiz"):
+
+                if answer == correct_answer:
+                    st.success("Betul! Tahniah!")
+                else:
+                    st.error(
+                        f"Jawapan kurang tepat. Jawapan yang betul ialah {correct_answer}."
+                    )
+
+        # ------------------------------------------
+        # 2. PERMAINAN PADANAN
+        # ------------------------------------------
+
+        with learning_tabs[1]:
+
+            st.markdown("### Permainan Padanan Nama Awan")
+
+            matching_cloud = st.selectbox(
+                "Pilih jenis awan yang mempunyai ciri berikut:",
+                list(CLOUD_DATA.keys()),
+                key="matching_cloud"
+            )
+
+            st.info(
+                CLOUD_DATA[matching_cloud]["Ciri"]
+            )
+
+            matching_answer = st.selectbox(
+                "Apakah nama awan tersebut?",
+                list(CLOUD_DATA.keys()),
+                key="matching_answer"
+            )
+
+            if st.button("SEMAK PADANAN", key="check_matching"):
+
+                if matching_cloud == matching_answer:
+                    st.success("Padanan betul!")
+                else:
+                    st.error(
+                        "Belum tepat. Cuba perhatikan ciri-ciri awan sekali lagi."
+                    )
+
+        # ------------------------------------------
+        # 3. PERBANDINGAN
+        # ------------------------------------------
+
+        with learning_tabs[2]:
+
+            st.markdown("### Perbandingan Dua Jenis Awan")
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                cloud_a = st.selectbox(
+                    "Pilih awan pertama",
+                    list(CLOUD_DATA.keys()),
+                    key="compare_a"
+                )
+
+            with col2:
+                cloud_b = st.selectbox(
+                    "Pilih awan kedua",
+                    list(CLOUD_DATA.keys()),
+                    index=1,
+                    key="compare_b"
+                )
+
+            if cloud_a == cloud_b:
+                st.warning("Sila pilih dua jenis awan yang berbeza.")
+
+            else:
+
+                comparison_fields = [
+                    "Kod",
+                    "Aras",
+                    "Ketinggian",
+                    "Definisi",
+                    "Ciri",
+                    "Warna",
+                    "Cuaca",
+                    "Hujan"
+                ]
+
+                comparison_df = pd.DataFrame({
+                    "Aspek": comparison_fields,
+                    cloud_a: [
+                        CLOUD_DATA[cloud_a][field]
+                        for field in comparison_fields
+                    ],
+                    cloud_b: [
+                        CLOUD_DATA[cloud_b][field]
+                        for field in comparison_fields
+                    ]
+                })
+
+                st.dataframe(
+                    comparison_df,
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+        # ------------------------------------------
+        # 4. FAKTA MENARIK
+        # ------------------------------------------
+
+        with learning_tabs[3]:
+
+            st.markdown("### Fakta Menarik Berkaitan Awan")
+
+            for cloud_name, info in CLOUD_DATA.items():
+
+                st.write(
+                    f"☁️ **{cloud_name}:** {info['Fakta']}"
+                )
+
+    # ==============================================
+    # G. PENGETAHUAN KLIMATOLOGI
+    # ==============================================
+
+    with encyclopedia_menu[5]:
+
+        st.subheader("G. Pengetahuan Klimatologi")
+
+        climate_topics = {
+
+            "1. Hubungan Awan dengan Suhu Atmosfera":
+                """
+                Awan mempengaruhi keseimbangan tenaga bumi.
+                Pada waktu siang, awan boleh mengurangkan jumlah
+                sinaran matahari yang sampai ke permukaan bumi.
+                Pada waktu malam, awan boleh menyerap dan
+                memancarkan semula sebahagian radiasi inframerah,
+                lalu mempengaruhi kadar penyejukan permukaan.
+                """,
+
+            "2. Hubungan Awan dengan Hujan":
+                """
+                Awan terbentuk melalui proses pemeluwapan.
+                Apabila titisan air atau hablur ais membesar
+                sehingga cukup berat, kerpasan boleh berlaku.
+                Jenis awan dan keadaan atmosfera mempengaruhi
+                bentuk serta intensiti kerpasan.
+                """,
+
+            "3. Peranan Awan dalam Kitaran Hidrologi":
+                """
+                Awan merupakan sebahagian daripada kitaran hidrologi.
+                Wap air yang tersejat naik ke atmosfera, mengalami
+                pemeluwapan dan membentuk awan. Air kemudiannya
+                boleh kembali ke permukaan bumi sebagai hujan.
+                """,
+
+            "4. Peranan Awan dalam Keseimbangan Tenaga Bumi":
+                """
+                Awan memantulkan dan menyerap sebahagian tenaga
+                matahari serta menyerap dan memancarkan radiasi
+                inframerah bumi. Kesan keseluruhannya bergantung
+                pada ketinggian, ketebalan, jenis dan sifat awan.
+                """,
+
+            "5. Pengaruh Awan terhadap Cuaca dan Iklim":
+                """
+                Litupan dan jenis awan mempengaruhi jumlah
+                cahaya matahari, suhu, pembentukan hujan serta
+                keadaan atmosfera. Perubahan corak awan juga
+                berkait dengan variasi cuaca dan sistem iklim.
+                """
+        }
+
+        for topic, description in climate_topics.items():
+
+            with st.expander(topic):
+
+                st.write(description)
+
+    # ==============================================
+    # H. RUJUKAN ILMIAH
+    # ==============================================
+
+    with encyclopedia_menu[6]:
+
+        st.subheader("H. Rujukan Ilmiah")
+
+        st.write("""
+        Maklumat ensiklopedia ini disediakan untuk tujuan
+        pendidikan dan pembelajaran Klimatologi.
+        Rujukan berikut boleh digunakan untuk bacaan lanjut:
+        """)
+
+        st.markdown("""
+        1. World Meteorological Organization (WMO).
+           International Cloud Atlas.
+
+           https://cloudatlas.wmo.int/
+
+        2. World Meteorological Organization (WMO).
+           Principles of Cloud Classification.
+
+           https://cloudatlas.wmo.int/en/principles-of-cloud-classification-genera.html
+
+        3. Hong Kong Observatory.
+           The Classification and Nomenclature of Clouds.
+
+           https://www.hko.gov.hk/en/education/weather/clouds/00099-the-classification-and-nomenclature-of-clouds-1.html
+
+        4. National Weather Service.
+           Cloud Classification.
+
+           https://www.weather.gov/lmk/cloud_classification
+        """)
+
+    # ----------------------------------------------
+    # NOTA PENDIDIKAN
+    # ----------------------------------------------
+
+    st.divider()
+
+    st.caption("""
+    CLOUDNOVA 360° | Ensiklopedia Awan Interaktif
+
+    Nota: Ketinggian awan merupakan julat anggaran dan
+    boleh berubah mengikut latitud serta keadaan atmosfera.
+    Maklumat ini disediakan untuk tujuan pendidikan.
+    """)
 
 # ==================================================
 # TENTANG SISTEM
