@@ -1,4 +1,3 @@
-
 import streamlit as st
 import tensorflow as tf
 import numpy as np
@@ -22,64 +21,30 @@ st.set_page_config(
 
 
 # ==========================================
-# REKA BENTUK LIGHT MODE & DARK MODE
+# REKA BENTUK (SERASI LIGHT MODE & DARK MODE)
+# Warna asas diuruskan oleh tema Streamlit sendiri.
 # ==========================================
 
 st.markdown("""
 <style>
 
-/* Gunakan warna tema Streamlit secara automatik */
-.stApp {
-    background-color: var(--background-color);
-    color: var(--text-color);
-}
-
-/* Tajuk */
 h1, h2, h3 {
-    color: var(--text-color) !important;
     font-weight: 700;
-}
-
-/* Teks biasa */
-p, label, span, li {
-    color: var(--text-color);
 }
 
 /* Kad metrik */
 [data-testid="stMetric"] {
-    background-color: var(--secondary-background-color);
-    border: 1px solid var(--primary-color);
+    border: 1px solid rgba(128, 128, 128, 0.35);
     padding: 18px;
     border-radius: 14px;
 }
 
-/* Nilai metrik */
-[data-testid="stMetricValue"] {
-    color: var(--primary-color);
-}
-
-/* Butang utama */
+/* Butang */
 .stButton > button {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
     border-radius: 10px;
     padding: 10px 18px;
     font-weight: 600;
     transition: 0.2s ease;
-}
-
-/* Kesan hover */
-.stButton > button:hover {
-    filter: brightness(0.90);
-    border: 1px solid var(--primary-color);
-}
-
-/* Ruang input */
-.stTextInput input,
-.stSelectbox,
-.stFileUploader {
-    border-radius: 10px;
 }
 
 /* Kotak maklumat */
@@ -87,19 +52,9 @@ p, label, span, li {
     border-radius: 12px;
 }
 
-/* Menu sisi */
-[data-testid="stSidebar"] {
-    background-color: var(--secondary-background-color);
-}
-
 /* Jadual */
 [data-testid="stDataFrame"] {
     border-radius: 12px;
-}
-
-/* Garisan pemisah */
-hr {
-    border-color: var(--secondary-background-color);
 }
 
 /* Footer */
@@ -117,7 +72,8 @@ footer {
 
 MODEL_PATH = "CLOUDNOVA_360_V2.keras"
 
-DRIVE_FILE_ID = "1_IX5jTAWcV3Dst5s4efhMgeaODj7IrC5/view?usp=drive_link"
+# ID fail sahaja (tanpa "/view?usp=drive_link")
+DRIVE_FILE_ID = "1_IX5jTAWcV3Dst5s4efhMgeaODj7IrC5"
 
 CLASS_NAMES = [
     "Altocumulus",
@@ -168,46 +124,41 @@ CLOUD_INFO = {
 # ==================================================
 # MEMUAT TURUN DAN MEMBUKA MODEL
 # ==================================================
+# Fungsi ini sengaja melemparkan ralat (bukan memulangkan None)
+# supaya kegagalan TIDAK disimpan dalam cache dan boleh dicuba semula.
+# Tiada elemen UI (st.info / st.error) di dalam fungsi cache.
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Sedang memuat turun / membuka model AI CLOUDNOVA...")
 def load_cloud_model():
 
     if not os.path.exists(MODEL_PATH):
 
-        try:
-            st.info("Sedang memuat turun model AI CLOUDNOVA...")
+        url = f"https://drive.google.com/uc?id={DRIVE_FILE_ID}"
 
-            result = gdown.download(
-                id=DRIVE_FILE_ID,
-                output=MODEL_PATH,
-                quiet=False,
-                fuzzy=True
-            )
-
-            if result is None or not os.path.exists(MODEL_PATH):
-                raise Exception("Fail model gagal dimuat turun.")
-
-            if os.path.getsize(MODEL_PATH) < 1000000:
-                os.remove(MODEL_PATH)
-                raise Exception("Fail model tidak lengkap.")
-
-        except Exception as e:
-            st.error("GAGAL MEMUAT TURUN MODEL AI.")
-            st.code(str(e))
-            return None
-
-    try:
-        model = tf.keras.models.load_model(
+        result = gdown.download(
+            url,
             MODEL_PATH,
-            compile=False
+            quiet=True
         )
 
-        return model
+        if result is None or not os.path.exists(MODEL_PATH):
+            raise RuntimeError(
+                "Fail model gagal dimuat turun. Pastikan perkongsian "
+                "Google Drive ditetapkan kepada 'Anyone with the link'."
+            )
 
-    except Exception as e:
-        st.error("GAGAL MEMBUKA MODEL AI.")
-        st.code(str(e))
-        return None
+        if os.path.getsize(MODEL_PATH) < 1_000_000:
+            os.remove(MODEL_PATH)
+            raise RuntimeError(
+                "Fail model tidak lengkap (mungkin halaman ralat Google Drive "
+                "dimuat turun). Cuba semula sebentar lagi."
+            )
+
+    return tf.keras.models.load_model(
+        MODEL_PATH,
+        compile=False
+    )
+
 
 # ==================================================
 # ANGGARAN LITUPAN AWAN
@@ -236,13 +187,14 @@ def calculate_cloud_cover(image):
 
     return round(float(percentage), 2)
 
+
 # ==================================================
 # ANALISIS JENIS AWAN
 # ==================================================
 
 def analyse_cloud(image, model):
 
-    resized_image = image.resize((160, 160))
+    resized_image = image.convert("RGB").resize((160, 160))
 
     image_array = np.array(
         resized_image,
@@ -293,6 +245,7 @@ def analyse_cloud(image, model):
         "Status": status,
         "Semua Ramalan": predictions
     }
+
 
 # ==================================================
 # TAJUK UTAMA
@@ -382,125 +335,134 @@ elif menu == "Analisis Awan":
                 uploaded_file
             ).convert("RGB")
 
-            st.image(
-                image,
-                caption="Imej yang dimuat naik",
-                use_container_width=True
-            )
-
-            if st.button(
-                "MULA ANALISIS",
-                use_container_width=True
-            ):
-
-                try:
-
-                    model = load_cloud_model()
-
-                    result = analyse_cloud(
-                        image,
-                        model
-                    )
-
-                    st.success(
-                        "ANALISIS CLOUDNOVA BERJAYA!"
-                    )
-
-                    st.subheader("Keputusan Analisis")
-
-                    col1, col2, col3 = st.columns(3)
-
-                    col1.metric(
-                        "Jenis Awan",
-                        result["Jenis Awan"]
-                    )
-
-                    col2.metric(
-                        "Skor Keyakinan AI",
-                        f'{result["Keyakinan AI (%)"]:.2f}%'
-                    )
-
-                    col3.metric(
-                        "Litupan Awan",
-                        f'{result["Litupan Awan (%)"]:.2f}%'
-                    )
-
-                    st.markdown("### Penerangan Jenis Awan")
-
-                    st.write(
-                        CLOUD_INFO[result["Jenis Awan"]]
-                    )
-
-                    st.markdown("### Status Litupan Awan")
-
-                    st.write(result["Status"])
-
-                    st.progress(
-                        min(
-                            max(
-                                int(result["Litupan Awan (%)"]),
-                                0
-                            ),
-                            100
-                        )
-                    )
-
-                    st.caption(
-                        "Anggaran litupan menggunakan kaedah "
-                        "pemprosesan imej HSV. Kaedah ini ialah "
-                        "anggaran prototaip dan bukan ukuran rasmi WMO."
-                    )
-
-                    # Paparan 5 ramalan tertinggi
-                    st.markdown("### Lima Ramalan AI Tertinggi")
-
-                    top_indices = np.argsort(
-                        result["Semua Ramalan"]
-                    )[::-1][:5]
-
-                    for index in top_indices:
-
-                        name = CLASS_NAMES[index]
-
-                        score = float(
-                            result["Semua Ramalan"][index] * 100
-                        )
-
-                        st.write(
-                            f"**{name}** — {score:.2f}%"
-                        )
-
-                        st.progress(
-                            min(max(int(score), 0), 100)
-                        )
-
-                    # Simpan sejarah
-                    record = {
-                        "Tarikh dan Masa": datetime.now().strftime(
-                            "%d/%m/%Y %H:%M:%S"
-                        ),
-                        "Nama Gambar": uploaded_file.name,
-                        "Jenis Awan": result["Jenis Awan"],
-                        "Keyakinan AI (%)": result["Keyakinan AI (%)"],
-                        "Litupan Awan (%)": result["Litupan Awan (%)"],
-                        "Status": result["Status"]
-                    }
-
-                    st.session_state.history.append(record)
-
-                except Exception as error:
-
-                    st.error(
-                        "ANALISIS TIDAK BERJAYA."
-                    )
-
-                    st.code(str(error))
-
         except Exception as error:
 
             st.error(
                 f"Gambar tidak dapat dibaca: {error}"
             )
+            st.stop()
+
+        st.image(
+            image,
+            caption="Imej yang dimuat naik",
+            use_container_width=True
+        )
+
+        if st.button(
+            "MULA ANALISIS",
+            use_container_width=True
+        ):
+
+            # Muat model (ralat tidak dicache, boleh cuba semula)
+            try:
+                model = load_cloud_model()
+
+            except Exception as error:
+
+                st.error("GAGAL MEMUAT TURUN ATAU MEMBUKA MODEL AI.")
+                st.code(str(error))
+                st.stop()
+
+            try:
+
+                result = analyse_cloud(
+                    image,
+                    model
+                )
+
+                st.success(
+                    "ANALISIS CLOUDNOVA BERJAYA!"
+                )
+
+                st.subheader("Keputusan Analisis")
+
+                col1, col2, col3 = st.columns(3)
+
+                col1.metric(
+                    "Jenis Awan",
+                    result["Jenis Awan"]
+                )
+
+                col2.metric(
+                    "Skor Keyakinan AI",
+                    f'{result["Keyakinan AI (%)"]:.2f}%'
+                )
+
+                col3.metric(
+                    "Litupan Awan",
+                    f'{result["Litupan Awan (%)"]:.2f}%'
+                )
+
+                st.markdown("### Penerangan Jenis Awan")
+
+                st.write(
+                    CLOUD_INFO[result["Jenis Awan"]]
+                )
+
+                st.markdown("### Status Litupan Awan")
+
+                st.write(result["Status"])
+
+                st.progress(
+                    min(
+                        max(
+                            int(result["Litupan Awan (%)"]),
+                            0
+                        ),
+                        100
+                    )
+                )
+
+                st.caption(
+                    "Anggaran litupan menggunakan kaedah "
+                    "pemprosesan imej HSV. Kaedah ini ialah "
+                    "anggaran prototaip dan bukan ukuran rasmi WMO."
+                )
+
+                # Paparan 5 ramalan tertinggi
+                st.markdown("### Lima Ramalan AI Tertinggi")
+
+                top_indices = np.argsort(
+                    result["Semua Ramalan"]
+                )[::-1][:5]
+
+                for index in top_indices:
+
+                    name = CLASS_NAMES[index]
+
+                    score = float(
+                        result["Semua Ramalan"][index] * 100
+                    )
+
+                    st.write(
+                        f"**{name}** — {score:.2f}%"
+                    )
+
+                    st.progress(
+                        min(max(int(score), 0), 100)
+                    )
+
+                # Simpan sejarah
+                record = {
+                    "Tarikh dan Masa": datetime.now().strftime(
+                        "%d/%m/%Y %H:%M:%S"
+                    ),
+                    "Nama Gambar": uploaded_file.name,
+                    "Jenis Awan": result["Jenis Awan"],
+                    "Keyakinan AI (%)": result["Keyakinan AI (%)"],
+                    "Litupan Awan (%)": result["Litupan Awan (%)"],
+                    "Status": result["Status"]
+                }
+
+                st.session_state.history.append(record)
+
+            except Exception as error:
+
+                st.error(
+                    "ANALISIS TIDAK BERJAYA."
+                )
+
+                st.code(str(error))
 
 # ==================================================
 # SEJARAH ANALISIS
