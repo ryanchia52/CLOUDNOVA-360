@@ -1112,15 +1112,52 @@ elif menu == MENU_ENCYCLOPEDIA:
     # 01 PENGENALAN AWAN
     # --------------------------------------------------
 
+    
     if encyclopedia_menu == "01 | Pengenalan Awan":
 
-        st.subheader("☁️ Definisi Awan")
         INTRO_CLOUD = {
-    "Definisi Awan": """
-Awan ialah himpunan titisan air halus atau hablur ais yang terapung di atmosfera.
-Awan terbentuk apabila wap air mengalami proses pemeluwapan dan berkumpul di udara.
-"""
-}
+            "Definisi Awan": """
+Awan ialah himpunan titisan air halus atau hablur ais yang terapung
+di atmosfera. Awan terbentuk apabila wap air mengalami proses
+pemeluwapan dan berkumpul pada zarah kecil di udara.
+""",
+
+            "Proses Pembentukan Awan": [
+                ("1. Penyejatan",
+                 "Haba matahari menyebabkan air dari laut, sungai dan tasik bertukar menjadi wap air."),
+                ("2. Udara naik",
+                 "Udara panas yang mengandungi wap air naik ke atmosfera."),
+                ("3. Penyejukan",
+                 "Udara yang naik mengalami penurunan suhu apabila tekanan atmosfera berkurang."),
+                ("4. Pemeluwapan",
+                 "Wap air memeluwap pada zarah kecil seperti habuk lalu membentuk titisan air atau hablur ais."),
+                ("5. Pembentukan awan",
+                 "Titisan air dan hablur ais berkumpul lalu membentuk awan.")
+            ],
+
+            "Kepentingan Awan": [
+                "Mengawal keseimbangan tenaga bumi dengan memantulkan dan menyerap sebahagian sinaran matahari.",
+                "Membantu kitaran hidrologi melalui pembentukan hujan dan kerpasan.",
+                "Mempengaruhi suhu permukaan bumi dengan mengurangkan atau memerangkap haba.",
+                "Menjadi petunjuk kepada perubahan keadaan cuaca dan atmosfera.",
+                "Menyokong ekosistem melalui bekalan air daripada kerpasan."
+            ],
+
+            "Faktor Pembentukan Awan": [
+                ("Kelembapan udara",
+                 "Kandungan wap air yang mencukupi diperlukan untuk proses pemeluwapan."),
+                ("Suhu udara",
+                 "Suhu mempengaruhi keupayaan udara menampung wap air."),
+                ("Pergerakan udara",
+                 "Udara yang naik akan mengembang dan menyejuk, lalu menggalakkan pemeluwapan."),
+                ("Tekanan atmosfera",
+                 "Perubahan tekanan mempengaruhi pengembangan dan penyejukan udara."),
+                ("Nukleus pemeluwapan",
+                 "Zarah kecil seperti habuk dan garam laut menyediakan permukaan untuk wap air memeluwap.")
+            ]
+        }
+
+        st.subheader("☁️ Definisi Awan")
         st.write(INTRO_CLOUD["Definisi Awan"])
 
         st.divider()
@@ -1130,35 +1167,6 @@ Awan terbentuk apabila wap air mengalami proses pemeluwapan dan berkumpul di uda
         for title, description in INTRO_CLOUD["Proses Pembentukan Awan"]:
             with st.expander(title, expanded=True):
                 st.write(description)
-                INTRO_CLOUD = {
-    "Definisi Awan": """
-Awan ialah himpunan titisan air halus atau hablur ais yang terapung di atmosfera.
-Awan terbentuk apabila wap air mengalami proses pemeluwapan dan berkumpul di udara.
-""",
-
-    "Proses Pembentukan Awan": [
-        (
-            "1. Penyejatan",
-            "Haba matahari menyebabkan air dari laut, sungai dan tasik bertukar menjadi wap air."
-        ),
-        (
-            "2. Udara naik",
-            "Udara panas yang mengandungi wap air naik ke atmosfera."
-        ),
-        (
-            "3. Penyejukan",
-            "Apabila udara naik, suhu udara menurun dan wap air mula menyejuk."
-        ),
-        (
-            "4. Pemeluwapan",
-            "Wap air memeluwap pada zarah kecil di atmosfera lalu membentuk titisan air atau hablur ais."
-        ),
-        (
-            "5. Pembentukan awan",
-            "Titisan air dan hablur ais berkumpul sehingga membentuk awan."
-        )
-    ]
-}
 
         st.divider()
 
