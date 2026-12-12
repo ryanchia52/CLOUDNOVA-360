@@ -36,13 +36,13 @@ st.markdown("""
 
 /* ---------- Banner utama ---------- */
 .cn-hero {
-    background: linear-gradient(135deg, #176b45 0%, #1f8f8a 55%, #2b6cb0 100%);
+    background: linear-gradient(135deg, #0b4f8a 0%, #1e78c8 55%, #4fb3e8 100%);
     border-radius: 22px;
     padding: 38px 34px;
     color: #ffffff;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(23, 107, 69, 0.28);
+    box-shadow: 0 10px 30px rgba(11, 79, 138, 0.28);
     margin-bottom: 24px;
 }
 .cn-hero-cloud {
@@ -84,8 +84,8 @@ st.markdown("""
     gap: 16px;
     padding: 18px 22px;
     border-radius: 18px;
-    background: linear-gradient(135deg, rgba(33,140,88,0.16), rgba(43,108,176,0.12));
-    border: 1px solid rgba(33, 140, 88, 0.30);
+    background: linear-gradient(135deg, rgba(30,120,200,0.16), rgba(79,179,232,0.12));
+    border: 1px solid rgba(30, 120, 200, 0.30);
     margin-bottom: 22px;
 }
 .cn-pagehead-icon {
@@ -124,7 +124,7 @@ st.markdown("""
 .cn-stat {
     background: rgba(128, 128, 128, 0.08);
     border: 1px solid rgba(128, 128, 128, 0.22);
-    border-top: 4px solid #218c58;
+    border-top: 4px solid #1e78c8;
     border-radius: 16px;
     padding: 16px 12px;
     text-align: center;
@@ -133,7 +133,7 @@ st.markdown("""
 .cn-stat-value {
     font-size: 1.7rem;
     font-weight: 800;
-    color: #218c58;
+    color: #1e78c8;
     line-height: 1.2;
 }
 .cn-stat-label {
@@ -148,8 +148,8 @@ st.markdown("""
     display: flex;
     align-items: center;
     gap: 18px;
-    background: linear-gradient(135deg, rgba(33,140,88,0.20), rgba(43,108,176,0.16));
-    border: 1px solid rgba(33, 140, 88, 0.40);
+    background: linear-gradient(135deg, rgba(30,120,200,0.20), rgba(79,179,232,0.16));
+    border: 1px solid rgba(30, 120, 200, 0.40);
     border-radius: 20px;
     padding: 20px 22px;
     margin-bottom: 14px;
@@ -219,13 +219,13 @@ st.markdown("""
 /* ---------- Butang ---------- */
 .stButton > button,
 .stDownloadButton > button {
-    background: linear-gradient(135deg, #218c58, #1f8f8a);
+    background: linear-gradient(135deg, #1259a8, #1c7fd0);
     color: #ffffff;
     border: none;
     border-radius: 12px;
     padding: 0.65rem 1.2rem;
     font-weight: 700;
-    box-shadow: 0 4px 12px rgba(33, 140, 88, 0.30);
+    box-shadow: 0 4px 12px rgba(30, 120, 200, 0.30);
     transition: all 0.2s ease;
 }
 .stButton > button p,
@@ -235,14 +235,14 @@ st.markdown("""
 .stButton > button:hover,
 .stDownloadButton > button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(33, 140, 88, 0.40);
+    box-shadow: 0 8px 18px rgba(30, 120, 200, 0.40);
     color: #ffffff;
     border: none;
 }
 
 /* ---------- Muat naik fail ---------- */
 [data-testid="stFileUploaderDropzone"] {
-    border: 2px dashed #218c58;
+    border: 2px dashed #1e78c8;
     border-radius: 16px;
 }
 
@@ -258,7 +258,7 @@ st.markdown("""
 .cn-brand-name {
     font-size: 1.3rem;
     font-weight: 800;
-    color: #218c58;
+    color: #1e78c8;
 }
 .cn-brand-sub {
     font-size: 0.78rem;
@@ -366,9 +366,9 @@ CLOUD_META = {
 }
 
 LEVEL_COLORS = {
-    "Aras tinggi": "#2b6cb0",
-    "Aras pertengahan": "#1f8f8a",
-    "Aras rendah": "#218c58",
+    "Aras tinggi": "#5b4fc4",
+    "Aras pertengahan": "#1e78c8",
+    "Aras rendah": "#1f8f8a",
     "Pembangunan menegak": "#c0392b",
 }
 
@@ -617,7 +617,7 @@ def top5_html(predictions):
         width = max(0.0, min(100.0, score))
 
         if rank == 0:
-            fill = "linear-gradient(90deg,#218c58,#1f8f8a)"
+            fill = "linear-gradient(90deg,#1e78c8,#4fb3e8)"
         else:
             fill = "rgba(128,128,128,0.55)"
 
@@ -645,8 +645,8 @@ def render_result(result):
     level_color = LEVEL_COLORS[meta["level"]]
 
     if cover < 20:
-        cover_color = "linear-gradient(90deg,#3b9ae1,#5fb3f0)"
-        status_color = "#3b9ae1"
+        cover_color = "linear-gradient(90deg,#1f9d6b,#4cc79a)"
+        status_color = "#1f9d6b"
     elif cover < 50:
         cover_color = "linear-gradient(90deg,#f0a030,#f5c060)"
         status_color = "#e08a10"
@@ -667,7 +667,7 @@ def render_result(result):
 
     show_html(
         '<div class="cn-card">'
-        + meter("🎯 Keyakinan AI", confidence, "linear-gradient(90deg,#218c58,#1f8f8a)")
+        + meter("🎯 Keyakinan AI", confidence, "linear-gradient(90deg,#1e78c8,#4fb3e8)")
         + meter("🌤️ Anggaran litupan awan", cover, cover_color)
         + '</div>'
     )
